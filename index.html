@@ -1,0 +1,1734 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Good Websites Ontario — 2025 Annual Report</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Libre+Barcode+128+Text&family=Outfit:wght@300;400;500;600;700;800;900&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --black: #080808;
+  --off-black: #111;
+  --white: #f0ede6;
+  --cream: #e6e1d6;
+  --lime: #c8ff00;
+  --lime-dark: #9bcc00;
+  --muted: #7a756c;
+  --dim: #333;
+  --warm: #f5e6d0;
+  --red: #ff4433;
+  --blue: #3344ff;
+}
+
+html { overflow-x: hidden; }
+
+body {
+  background: var(--black);
+  color: var(--white);
+  font-family: 'DM Mono', monospace;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection { background: var(--lime); color: var(--black); }
+
+/* ===== CUSTOM CURSOR ===== */
+.cursor-dot {
+  position: fixed;
+  width: 8px;
+  height: 8px;
+  background: var(--lime);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 10000;
+  mix-blend-mode: difference;
+}
+.cursor-ring {
+  position: fixed;
+  width: 40px;
+  height: 40px;
+  border: 1.5px solid rgba(200,255,0,0.4);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 10000;
+  mix-blend-mode: difference;
+}
+
+/* ===== LOADER ===== */
+.loader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: var(--black);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+}
+.loader.done {
+  animation: loaderExit 1.2s cubic-bezier(0.76, 0, 0.24, 1) forwards;
+}
+@keyframes loaderExit {
+  0% { clip-path: inset(0 0 0 0); }
+  100% { clip-path: inset(0 0 100% 0); }
+}
+.loader-counter {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 900;
+  font-size: clamp(5rem, 15vw, 14rem);
+  color: var(--lime);
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+.loader-bar {
+  width: 200px;
+  height: 2px;
+  background: var(--dim);
+  position: relative;
+  overflow: hidden;
+}
+.loader-bar-fill {
+  height: 100%;
+  background: var(--lime);
+  width: 0%;
+  transition: width 0.05s linear;
+}
+
+/* ===== PROGRESS ===== */
+.progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2px;
+  background: var(--lime);
+  z-index: 200;
+  width: 0%;
+}
+
+/* ===== NAV ===== */
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 150;
+  padding: 1.5rem 2.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  mix-blend-mode: difference;
+}
+.nav-logo {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 800;
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--white);
+}
+.nav-links {
+  display: flex;
+  gap: 2rem;
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--white);
+}
+.nav-links a {
+  color: inherit;
+  text-decoration: none;
+  position: relative;
+}
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: var(--lime);
+  transition: width 0.3s ease;
+}
+.nav-links a:hover::after { width: 100%; }
+
+/* ===== NOISE ===== */
+.noise {
+  position: fixed;
+  inset: 0;
+  z-index: 9998;
+  pointer-events: none;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 256px;
+}
+
+/* ===== COMMON ANIMATIONS ===== */
+.reveal { opacity: 0; transform: translateY(80px); }
+.reveal.visible { opacity: 1; transform: translateY(0); transition: opacity 1.2s cubic-bezier(0.16, 1, 0.3, 1), transform 1.2s cubic-bezier(0.16, 1, 0.3, 1); }
+.reveal-left { opacity: 0; transform: translateX(-100px); }
+.reveal-left.visible { opacity: 1; transform: translateX(0); transition: opacity 1s cubic-bezier(0.16, 1, 0.3, 1), transform 1s cubic-bezier(0.16, 1, 0.3, 1); }
+.reveal-scale { opacity: 0; transform: scale(0.8); }
+.reveal-scale.visible { opacity: 1; transform: scale(1); transition: opacity 1.4s ease, transform 1.4s cubic-bezier(0.16, 1, 0.3, 1); }
+
+/* ===== HERO ===== */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 3rem;
+  position: relative;
+  overflow: hidden;
+}
+.hero-bg-lines {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.hero-bg-lines span {
+  position: absolute;
+  width: 1px;
+  height: 100%;
+  background: rgba(255,255,255,0.03);
+}
+.hero-eyebrow {
+  font-size: 0.65rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--lime);
+  margin-bottom: 2rem;
+  opacity: 0;
+  animation: heroFade 1s ease 1.6s forwards;
+}
+@keyframes heroFade { to { opacity: 1; } }
+.hero-title {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 900;
+  font-size: clamp(4.5rem, 13vw, 16rem);
+  line-height: 0.82;
+  text-transform: uppercase;
+  letter-spacing: -0.04em;
+}
+.hero-title .line {
+  display: block;
+  overflow: hidden;
+}
+.hero-title .line-inner {
+  display: inline-block;
+  transform: translateY(110%);
+  animation: heroSlide 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation-delay: 1.4s;
+}
+.hero-title .line:nth-child(2) .line-inner { animation-delay: 1.52s; }
+.hero-title .line:nth-child(3) .line-inner { animation-delay: 1.64s; }
+@keyframes heroSlide { to { transform: translateY(0); } }
+.hero-title .serif-italic {
+  font-family: 'Instrument Serif', serif;
+  font-style: italic;
+  font-weight: 400;
+  text-transform: none;
+  color: var(--lime);
+}
+.hero-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-top: 3rem;
+}
+.hero-desc {
+  max-width: 380px;
+  font-size: 0.8rem;
+  line-height: 1.9;
+  color: var(--muted);
+  opacity: 0;
+  animation: heroFade 1s ease 2s forwards;
+}
+.hero-scroll-indicator {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  opacity: 0;
+  animation: heroFade 1s ease 2.4s forwards;
+}
+.hero-scroll-indicator span {
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+  writing-mode: vertical-rl;
+}
+.scroll-line {
+  width: 1px;
+  height: 80px;
+  background: linear-gradient(to bottom, var(--lime), transparent);
+  animation: scrollPulse 2s ease infinite;
+}
+@keyframes scrollPulse {
+  0%, 100% { transform: scaleY(1); opacity: 0.5; }
+  50% { transform: scaleY(0.5); opacity: 1; }
+}
+
+/* ===== BARCODE DIVIDER ===== */
+.barcode-divider {
+  padding: 1.5rem 3rem;
+  border-top: 1px solid rgba(255,255,255,0.05);
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  overflow: hidden;
+}
+.barcode-text {
+  font-family: 'Libre Barcode 128 Text', cursive;
+  font-size: 3rem;
+  color: var(--dim);
+  white-space: nowrap;
+}
+.barcode-label {
+  font-size: 0.6rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* ===== GIANT TICKER ===== */
+.ticker-section {
+  padding: 3rem 0;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+.ticker-track {
+  display: flex;
+  white-space: nowrap;
+  animation: tickerScroll 40s linear infinite;
+}
+.ticker-track span {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 900;
+  font-size: clamp(3rem, 7vw, 7rem);
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  padding: 0 1.5rem;
+  color: transparent;
+  -webkit-text-stroke: 1px var(--dim);
+  flex-shrink: 0;
+  transition: color 0.3s ease, -webkit-text-stroke 0.3s ease;
+}
+.ticker-track span:hover {
+  color: var(--lime);
+  -webkit-text-stroke: 1px var(--lime);
+}
+.ticker-track span.filled {
+  color: var(--white);
+  -webkit-text-stroke: none;
+}
+.ticker-track .sep {
+  color: var(--lime);
+  -webkit-text-stroke: none;
+  font-size: clamp(1.5rem, 3vw, 3rem);
+  display: flex;
+  align-items: center;
+}
+@keyframes tickerScroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* ===== INTRO SPLIT ===== */
+.intro-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 100vh;
+}
+.intro-left {
+  background: var(--black);
+  display: flex;
+  align-items: center;
+  padding: 6rem 4rem;
+}
+.intro-left-inner { max-width: 480px; }
+.intro-left .eyebrow {
+  font-size: 0.6rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--lime);
+  margin-bottom: 2rem;
+}
+.intro-left h2 {
+  font-family: 'Instrument Serif', serif;
+  font-size: clamp(2.5rem, 4vw, 4.5rem);
+  font-weight: 400;
+  line-height: 1.15;
+  margin-bottom: 2rem;
+}
+.intro-left h2 em { color: var(--lime); }
+.intro-left p {
+  font-size: 0.82rem;
+  line-height: 2;
+  color: var(--muted);
+  margin-bottom: 1.5rem;
+}
+.intro-right {
+  background: var(--lime);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4rem;
+  position: relative;
+  overflow: hidden;
+}
+.intro-right .giant-year {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 900;
+  font-size: clamp(12rem, 22vw, 28rem);
+  color: var(--black);
+  opacity: 0.08;
+  position: absolute;
+  line-height: 0.85;
+}
+.intro-right .stat-stack {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+}
+.intro-right .stat-block {
+  border-left: 3px solid var(--black);
+  padding-left: 1.5rem;
+}
+.intro-right .stat-block .num {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 900;
+  font-size: 3.5rem;
+  color: var(--black);
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+.intro-right .stat-block .label {
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--dim);
+  margin-top: 0.25rem;
+}
+
+/* ===== FULL WIDTH STATS BAND ===== */
+.stats-band {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-top: 1px solid rgba(255,255,255,0.05);
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+.stats-band .band-item {
+  padding: 4rem 3rem;
+  text-align: center;
+  border-right: 1px solid rgba(255,255,255,0.05);
+  transition: background 0.4s ease;
+}
+.stats-band .band-item:last-child { border-right: none; }
+.stats-band .band-item:hover { background: rgba(200,255,0,0.03); }
+.stats-band .band-num {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 900;
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  line-height: 1;
+  margin-bottom: 0.75rem;
+  color: var(--white);
+  letter-spacing: -0.03em;
+}
+.stats-band .band-num .accent { color: var(--lime); }
+.stats-band .band-label {
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+/* ===== HORIZONTAL SCROLL ===== */
+.horizontal-section {
+  overflow: hidden;
+}
+.horizontal-pin {
+  display: flex;
+  flex-wrap: nowrap;
+  width: max-content;
+}
+.h-slide {
+  flex-shrink: 0;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4rem;
+  position: relative;
+}
+
+/* Slide 1: Manifesto */
+.slide-manifesto { background: var(--black); }
+.slide-manifesto .manifesto-text { max-width: 1100px; text-align: center; }
+.slide-manifesto h2 {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 900;
+  font-size: clamp(3rem, 8vw, 10rem);
+  text-transform: uppercase;
+  line-height: 0.88;
+  letter-spacing: -0.04em;
+}
+.slide-manifesto h2 .serif-italic {
+  font-family: 'Instrument Serif', serif;
+  font-style: italic;
+  font-weight: 400;
+  text-transform: none;
+  color: var(--lime);
+}
+.slide-manifesto .manifesto-sub {
+  margin-top: 2.5rem;
+  font-size: 0.82rem;
+  line-height: 1.9;
+  color: var(--muted);
+  max-width: 450px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Slide 2: Collage */
+.slide-collage { background: var(--off-black); }
+.collage-layout {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 1rem;
+  width: 90%;
+  max-width: 1200px;
+  height: 70vh;
+}
+.collage-item {
+  border-radius: 0.5rem;
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  padding: 1.5rem;
+  transition: transform 0.5s ease;
+}
+.collage-item:hover { transform: scale(0.98); }
+.collage-item:nth-child(1) { grid-row: span 2; background: linear-gradient(135deg, #1a2a1a, #0a1a0a); }
+.collage-item:nth-child(2) { background: linear-gradient(135deg, #2a1a1a, #1a0a0a); }
+.collage-item:nth-child(3) { background: linear-gradient(135deg, #1a1a2a, #0a0a1a); }
+.collage-item:nth-child(4) { grid-column: span 2; background: linear-gradient(135deg, #2a2a1a, #1a1a0a); }
+.collage-item .collage-label { position: relative; z-index: 2; }
+.collage-item .collage-label h3 { font-family: 'Outfit', sans-serif; font-weight: 700; font-size: 1.3rem; margin-bottom: 0.3rem; }
+.collage-item .collage-label p { font-size: 0.7rem; color: var(--muted); letter-spacing: 0.05em; }
+.collage-item .collage-num {
+  position: absolute;
+  top: 1.5rem;
+  right: 1.5rem;
+  font-family: 'Outfit', sans-serif;
+  font-weight: 900;
+  font-size: 4rem;
+  color: rgba(255,255,255,0.06);
+  line-height: 1;
+}
+
+/* Slide 3: Testimonial */
+.slide-testimonial { background: var(--warm); color: var(--black); }
+.testimonial-content { max-width: 900px; text-align: center; position: relative; }
+.testimonial-content .quote-marks {
+  font-family: 'Instrument Serif', serif;
+  font-size: 15rem;
+  color: rgba(0,0,0,0.06);
+  position: absolute;
+  top: -6rem;
+  left: -3rem;
+  line-height: 1;
+  pointer-events: none;
+}
+.testimonial-content blockquote {
+  font-family: 'Instrument Serif', serif;
+  font-size: clamp(1.8rem, 3.5vw, 3.2rem);
+  font-weight: 400;
+  line-height: 1.4;
+  margin-bottom: 2.5rem;
+  position: relative;
+  z-index: 1;
+}
+.testimonial-content cite {
+  font-family: 'DM Mono', monospace;
+  font-style: normal;
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+.testimonial-content cite strong { color: var(--black); }
+
+/* Slide 4: Standards */
+.slide-standards { background: linear-gradient(160deg, #0a0f0a, var(--black)); }
+.standards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  max-width: 1100px;
+  width: 100%;
+}
+.standards-card {
+  background: rgba(255,255,255,0.02);
+  border: 1px solid rgba(255,255,255,0.05);
+  border-radius: 1rem;
+  padding: 3rem 2.5rem;
+  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  overflow: hidden;
+}
+.standards-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 1rem;
+  background: radial-gradient(circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(200,255,0,0.06), transparent 60%);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+.standards-card:hover::after { opacity: 1; }
+.standards-card:hover { border-color: rgba(200,255,0,0.15); transform: translateY(-6px); }
+.standards-card .card-icon { font-size: 2.5rem; margin-bottom: 1.5rem; }
+.standards-card h4 { font-family: 'Outfit', sans-serif; font-weight: 700; font-size: 1.2rem; margin-bottom: 0.75rem; }
+.standards-card p { font-size: 0.75rem; line-height: 1.8; color: var(--muted); }
+.standards-card .card-metric {
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(255,255,255,0.05);
+  font-family: 'Outfit', sans-serif;
+  font-weight: 800;
+  font-size: 2rem;
+  color: var(--lime);
+}
+
+/* ===== PARALLAX TEXT REVEAL ===== */
+.parallax-text-section {
+  overflow: hidden;
+}
+.parallax-sticky {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: var(--white);
+  color: var(--black);
+}
+.parallax-words {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 900;
+  font-size: clamp(3rem, 8vw, 9rem);
+  text-transform: uppercase;
+  line-height: 1.1;
+  text-align: center;
+  letter-spacing: -0.04em;
+  padding: 0 3rem;
+}
+.parallax-words .word {
+  display: inline-block;
+  opacity: 0.08;
+  transition: opacity 0.4s ease, color 0.4s ease;
+}
+.parallax-words .word.active { opacity: 1; }
+.parallax-words .word.highlight { color: #1a8c1a; }
+
+/* ===== DATA VIZ SECTION ===== */
+.dataviz-section {
+  padding: 8rem 3rem;
+  background: var(--black);
+}
+.dataviz-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 5rem;
+  flex-wrap: wrap;
+  gap: 2rem;
+}
+.dataviz-header .eyebrow {
+  font-size: 0.6rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--lime);
+  margin-bottom: 0.75rem;
+}
+.dataviz-header h2 {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 800;
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+}
+.dataviz-header p {
+  font-size: 0.8rem;
+  color: var(--muted);
+  max-width: 350px;
+  line-height: 1.8;
+}
+.chart-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 2rem;
+}
+.chart-bars {
+  background: rgba(255,255,255,0.02);
+  border: 1px solid rgba(255,255,255,0.05);
+  border-radius: 1rem;
+  padding: 3rem;
+}
+.bar-row {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+.bar-label {
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  min-width: 120px;
+  text-align: right;
+}
+.bar-track {
+  flex: 1;
+  height: 32px;
+  background: rgba(255,255,255,0.03);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.bar-fill {
+  height: 100%;
+  background: var(--lime);
+  border-radius: 4px;
+  width: 0%;
+  transition: width 1.5s cubic-bezier(0.16, 1, 0.3, 1);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 0.75rem;
+}
+.bar-fill span {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 700;
+  font-size: 0.75rem;
+  color: var(--black);
+}
+.chart-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+.sidebar-card {
+  background: rgba(255,255,255,0.02);
+  border: 1px solid rgba(255,255,255,0.05);
+  border-radius: 1rem;
+  padding: 2rem;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.sidebar-card .big-stat {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 900;
+  font-size: 3.5rem;
+  color: var(--lime);
+  line-height: 1;
+  margin-bottom: 0.5rem;
+  letter-spacing: -0.03em;
+}
+.sidebar-card .stat-label {
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.sidebar-card.red .big-stat { color: var(--red); }
+
+/* ===== TIMELINE ===== */
+.timeline-section {
+  padding: 8rem 3rem;
+  background: var(--off-black);
+  overflow: hidden;
+}
+.timeline-section .section-header {
+  text-align: center;
+  margin-bottom: 6rem;
+}
+.timeline-section .eyebrow {
+  font-size: 0.6rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--lime);
+  margin-bottom: 1rem;
+}
+.timeline-section h2 {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 800;
+  font-size: clamp(2.5rem, 5vw, 5rem);
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+}
+.timeline-horizontal {
+  display: flex;
+  gap: 0;
+  position: relative;
+  padding-bottom: 3rem;
+}
+.timeline-horizontal::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--dim);
+}
+.tl-item {
+  min-width: 280px;
+  flex: 1;
+  padding: 0 2rem 3rem;
+  position: relative;
+  border-left: 1px solid rgba(255,255,255,0.05);
+}
+.tl-item::after {
+  content: '';
+  position: absolute;
+  bottom: -6px;
+  left: 2rem;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--lime);
+}
+.tl-item .tl-date {
+  font-size: 0.6rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--lime);
+  margin-bottom: 1rem;
+}
+.tl-item h3 {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 700;
+  font-size: 1.1rem;
+  margin-bottom: 0.75rem;
+  line-height: 1.3;
+}
+.tl-item p {
+  font-size: 0.75rem;
+  line-height: 1.8;
+  color: var(--muted);
+}
+
+/* ===== BIG QUOTE ===== */
+.big-quote-section {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6rem 3rem;
+  background: var(--lime);
+  color: var(--black);
+  position: relative;
+  overflow: hidden;
+}
+.big-quote-bg {
+  position: absolute;
+  font-family: 'Outfit', sans-serif;
+  font-weight: 900;
+  font-size: clamp(20rem, 40vw, 50rem);
+  text-transform: uppercase;
+  opacity: 0.04;
+  white-space: nowrap;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  letter-spacing: -0.05em;
+}
+.big-quote-inner {
+  max-width: 800px;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+.big-quote-inner blockquote {
+  font-family: 'Instrument Serif', serif;
+  font-size: clamp(2rem, 4.5vw, 4rem);
+  font-weight: 400;
+  line-height: 1.35;
+  margin-bottom: 2rem;
+}
+.big-quote-inner cite {
+  font-family: 'DM Mono', monospace;
+  font-style: normal;
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+
+/* ===== INITIATIVES MASONRY ===== */
+.initiatives-section {
+  padding: 8rem 3rem;
+  background: var(--black);
+}
+.initiatives-section .eyebrow {
+  font-size: 0.6rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--lime);
+  margin-bottom: 1rem;
+}
+.initiatives-section h2 {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 800;
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  text-transform: uppercase;
+  margin-bottom: 4rem;
+  letter-spacing: -0.02em;
+  max-width: 600px;
+}
+.masonry-grid {
+  columns: 3;
+  column-gap: 1.5rem;
+}
+.masonry-item {
+  break-inside: avoid;
+  margin-bottom: 1.5rem;
+  background: rgba(255,255,255,0.02);
+  border: 1px solid rgba(255,255,255,0.05);
+  border-radius: 0.75rem;
+  padding: 2.5rem;
+  transition: all 0.5s ease;
+  position: relative;
+  overflow: hidden;
+}
+.masonry-item::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--lime);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.5s ease;
+}
+.masonry-item:hover::before { transform: scaleX(1); }
+.masonry-item:hover {
+  background: rgba(255,255,255,0.04);
+  border-color: rgba(200,255,0,0.15);
+  transform: translateY(-4px);
+}
+.masonry-item .tag {
+  display: inline-block;
+  font-size: 0.55rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--black);
+  background: var(--lime);
+  padding: 0.3rem 0.7rem;
+  border-radius: 2rem;
+  margin-bottom: 1.5rem;
+}
+.masonry-item h3 {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 700;
+  font-size: 1.3rem;
+  margin-bottom: 0.75rem;
+  line-height: 1.25;
+}
+.masonry-item p {
+  font-size: 0.78rem;
+  line-height: 1.85;
+  color: var(--muted);
+}
+.masonry-item.featured {
+  background: rgba(200,255,0,0.04);
+  border-color: rgba(200,255,0,0.1);
+}
+.masonry-item .item-stat {
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(255,255,255,0.05);
+}
+.masonry-item .item-stat .num {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 800;
+  font-size: 2rem;
+  color: var(--lime);
+  letter-spacing: -0.02em;
+}
+.masonry-item .item-stat .lbl {
+  font-size: 0.65rem;
+  color: var(--muted);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* ===== FULL-SCREEN COUNTER ===== */
+.fullscreen-counter {
+  overflow: hidden;
+}
+.counter-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  width: 100%;
+  height: 100vh;
+}
+.counter-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255,255,255,0.03);
+  padding: 2rem;
+  background: var(--off-black);
+  transition: background 0.5s ease;
+}
+.counter-cell:hover { background: rgba(200,255,0,0.02); }
+.counter-cell .c-num {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 900;
+  font-size: clamp(4rem, 10vw, 8rem);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  margin-bottom: 0.5rem;
+}
+.counter-cell:nth-child(1) .c-num { color: var(--lime); }
+.counter-cell:nth-child(2) .c-num { color: var(--red); }
+.counter-cell:nth-child(3) .c-num { color: var(--blue); }
+.counter-cell:nth-child(4) .c-num { color: var(--white); }
+.counter-cell .c-label {
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-align: center;
+  max-width: 200px;
+}
+.counter-cell .c-suffix {
+  font-size: 0.5em;
+}
+
+/* ===== CTA ===== */
+.cta-section {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 6rem 3rem;
+  background: var(--black);
+  position: relative;
+}
+.cta-section .cta-ring {
+  position: absolute;
+  width: 500px;
+  height: 500px;
+  border: 1px solid rgba(200,255,0,0.06);
+  border-radius: 50%;
+  animation: ctaSpin 30s linear infinite;
+}
+.cta-section .cta-ring:nth-child(2) {
+  width: 600px;
+  height: 600px;
+  animation-direction: reverse;
+  animation-duration: 40s;
+}
+@keyframes ctaSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+.cta-section h2 {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 900;
+  font-size: clamp(3.5rem, 10vw, 12rem);
+  text-transform: uppercase;
+  line-height: 0.85;
+  letter-spacing: -0.04em;
+  position: relative;
+  z-index: 1;
+}
+.cta-section h2 .serif-italic {
+  font-family: 'Instrument Serif', serif;
+  font-style: italic;
+  font-weight: 400;
+  text-transform: none;
+  color: var(--lime);
+}
+.cta-section .cta-desc {
+  margin-top: 2rem;
+  font-size: 0.82rem;
+  line-height: 1.9;
+  color: var(--muted);
+  max-width: 420px;
+  position: relative;
+  z-index: 1;
+}
+.cta-btn {
+  display: inline-block;
+  margin-top: 2.5rem;
+  padding: 1.3rem 3.5rem;
+  border: 2px solid var(--lime);
+  color: var(--lime);
+  font-family: 'DM Mono', monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: all 0.4s ease;
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+}
+.cta-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--lime);
+  transform: translateY(100%);
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: -1;
+}
+.cta-btn:hover::before { transform: translateY(0); }
+.cta-btn:hover { color: var(--black); }
+
+/* ===== FOOTER ===== */
+.footer {
+  padding: 4rem 3rem;
+  border-top: 1px solid rgba(255,255,255,0.05);
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 2rem;
+  font-size: 0.7rem;
+  color: var(--muted);
+}
+.footer-col h4 {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 700;
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--white);
+  margin-bottom: 1rem;
+}
+.footer-col p { line-height: 1.8; }
+.footer-col a { color: var(--lime); text-decoration: none; }
+.footer-bottom {
+  padding: 1.5rem 3rem;
+  border-top: 1px solid rgba(255,255,255,0.03);
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.6rem;
+  color: var(--dim);
+  letter-spacing: 0.1em;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1000px) {
+  .intro-split { grid-template-columns: 1fr; }
+  .intro-right { min-height: 60vh; }
+  .stats-band { grid-template-columns: repeat(2, 1fr); }
+  .standards-grid { grid-template-columns: 1fr; }
+  .chart-grid { grid-template-columns: 1fr; }
+  .masonry-grid { columns: 1; }
+  .collage-layout { grid-template-columns: 1fr; grid-template-rows: auto; height: auto; }
+  .collage-item:nth-child(1) { grid-row: auto; min-height: 200px; }
+  .collage-item:nth-child(4) { grid-column: auto; }
+  .counter-grid { grid-template-columns: 1fr; }
+  .counter-cell { min-height: 40vh; }
+  .timeline-horizontal { flex-direction: column; }
+  .tl-item { border-left: none; border-bottom: 1px solid rgba(255,255,255,0.05); padding: 2rem 0; min-width: auto; }
+  .tl-item::after { display: none; }
+  .timeline-horizontal::before { display: none; }
+  .footer { grid-template-columns: 1fr; }
+  .cursor-dot, .cursor-ring { display: none; }
+}
+@media (max-width: 600px) {
+  .nav { padding: 1rem; }
+  .nav-links { display: none; }
+  .hero { padding: 1.5rem; }
+  .stats-band { grid-template-columns: 1fr; }
+  .h-slide { padding: 2rem; }
+}
+</style>
+</head>
+<body>
+
+<div class="noise"></div>
+<div class="cursor-dot" id="cursorDot"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- LOADER -->
+<div class="loader" id="loader">
+  <div class="loader-counter" id="loaderCounter">0</div>
+  <div class="loader-bar"><div class="loader-bar-fill" id="loaderBarFill"></div></div>
+</div>
+
+<div class="progress-bar" id="progressBar"></div>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-logo">GWO</div>
+  <div class="nav-links">
+    <a href="#">About</a>
+    <a href="#">Standards</a>
+    <a href="#">Report</a>
+    <a href="#">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg-lines" id="heroLines"></div>
+  <div class="hero-eyebrow">Good Websites Ontario / Annual Report 2025</div>
+  <h1 class="hero-title">
+    <span class="line"><span class="line-inner">The State</span></span>
+    <span class="line"><span class="line-inner">of <span class="serif-italic">Good</span></span></span>
+    <span class="line"><span class="line-inner">Websites</span></span>
+  </h1>
+  <div class="hero-bottom">
+    <p class="hero-desc">Measuring quality. Championing accessibility. Setting the standard for what the web should be across Ontario.</p>
+    <div class="hero-scroll-indicator">
+      <span>Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </div>
+</section>
+
+<!-- BARCODE DIVIDER -->
+<div class="barcode-divider">
+  <span class="barcode-text">GWO-2025-AR-001-ONT</span>
+  <span class="barcode-label">Document ID: AR-2025</span>
+</div>
+
+<!-- TICKER -->
+<section class="ticker-section">
+  <div class="ticker-track">
+    <span class="filled">Standards</span><span class="sep">+</span>
+    <span>Accessibility</span><span class="sep">+</span>
+    <span class="filled">Performance</span><span class="sep">+</span>
+    <span>Design</span><span class="sep">+</span>
+    <span class="filled">Innovation</span><span class="sep">+</span>
+    <span>Community</span><span class="sep">+</span>
+    <span>Equity</span><span class="sep">+</span>
+    <span class="filled">Standards</span><span class="sep">+</span>
+    <span>Accessibility</span><span class="sep">+</span>
+    <span class="filled">Performance</span><span class="sep">+</span>
+    <span>Design</span><span class="sep">+</span>
+    <span class="filled">Innovation</span><span class="sep">+</span>
+    <span>Community</span><span class="sep">+</span>
+    <span>Equity</span><span class="sep">+</span>
+  </div>
+</section>
+
+<!-- INTRO SPLIT -->
+<section class="intro-split">
+  <div class="intro-left">
+    <div class="intro-left-inner">
+      <div class="eyebrow reveal">Director's Message</div>
+      <h2 class="reveal" style="transition-delay:0.1s">The web is a public space. We have a duty to build it <em>right.</em></h2>
+      <p class="reveal" style="transition-delay:0.2s">2025 marked a turning point for digital standards in Ontario. For the first time, we surpassed 90% WCAG compliance among certified sites, connected 38 new rural communities, and welcomed 412 developers into the registry.</p>
+      <p class="reveal" style="transition-delay:0.3s">But the numbers only tell part of the story. Behind every statistic is a community gaining access, a small business finding its voice online, a student discovering their path in tech.</p>
+    </div>
+  </div>
+  <div class="intro-right">
+    <div class="giant-year">25</div>
+    <div class="stat-stack">
+      <div class="stat-block reveal" style="transition-delay:0.2s">
+        <div class="num">2,847</div>
+        <div class="label">Sites Audited</div>
+      </div>
+      <div class="stat-block reveal" style="transition-delay:0.3s">
+        <div class="num">94%</div>
+        <div class="label">WCAG Compliant</div>
+      </div>
+      <div class="stat-block reveal" style="transition-delay:0.4s">
+        <div class="num">1.2s</div>
+        <div class="label">Avg. Load Time</div>
+      </div>
+      <div class="stat-block reveal" style="transition-delay:0.5s">
+        <div class="num">$4.2M</div>
+        <div class="label">Grants Distributed</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS BAND -->
+<div class="stats-band">
+  <div class="band-item reveal">
+    <div class="band-num" data-count="412" data-suffix="">0</div>
+    <div class="band-label">New Certified<br>Developers</div>
+  </div>
+  <div class="band-item reveal" style="transition-delay:0.1s">
+    <div class="band-num" data-count="38" data-suffix="">0</div>
+    <div class="band-label">Communities<br>Connected</div>
+  </div>
+  <div class="band-item reveal" style="transition-delay:0.2s">
+    <div class="band-num" data-count="6000" data-suffix="">0</div>
+    <div class="band-label">Workshop<br>Graduates</div>
+  </div>
+  <div class="band-item reveal" style="transition-delay:0.3s">
+    <div class="band-num" data-count="340" data-suffix="+">0</div>
+    <div class="band-label">Organizations<br>Using Our Library</div>
+  </div>
+</div>
+
+<!-- HORIZONTAL SCROLL -->
+<section class="horizontal-section" id="hSection">
+  <div class="horizontal-pin" id="hPin">
+    <div class="h-slide slide-manifesto">
+      <div class="manifesto-text">
+        <h2>Building<br>a <span class="serif-italic">better</span><br>web for all</h2>
+        <p class="manifesto-sub">Every Ontarian deserves a web experience that is fast, accessible, and beautifully crafted. No exceptions. No compromises. This is our mandate.</p>
+      </div>
+    </div>
+    <div class="h-slide slide-collage">
+      <div class="collage-layout">
+        <div class="collage-item">
+          <div class="collage-num">01</div>
+          <div class="collage-label"><h3>Developer Summit</h3><p>Ottawa / 2,200 attendees</p></div>
+        </div>
+        <div class="collage-item">
+          <div class="collage-num">02</div>
+          <div class="collage-label"><h3>GWO Awards Gala</h3><p>AGO Toronto / 120 honourees</p></div>
+        </div>
+        <div class="collage-item">
+          <div class="collage-num">03</div>
+          <div class="collage-label"><h3>Rural Workshops</h3><p>38 communities reached</p></div>
+        </div>
+        <div class="collage-item">
+          <div class="collage-num">04</div>
+          <div class="collage-label"><h3>Youth Program Launch</h3><p>Waterloo Region pilot</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="h-slide slide-testimonial">
+      <div class="testimonial-content">
+        <div class="quote-marks">"</div>
+        <blockquote>Good Websites Ontario transformed our municipality's digital presence. We went from a broken, inaccessible site to something our community is genuinely proud of.</blockquote>
+        <cite>Mayor <strong>J. Richardson</strong> / Town of Halton Mills</cite>
+      </div>
+    </div>
+    <div class="h-slide slide-standards">
+      <div class="standards-grid">
+        <div class="standards-card">
+          <div class="card-icon">⚡</div>
+          <h4>Performance Standards</h4>
+          <p>Core Web Vitals compliance mandatory for certification. LCP under 2.5s, FID under 100ms, CLS under 0.1.</p>
+          <div class="card-metric">98.2%</div>
+        </div>
+        <div class="standards-card">
+          <div class="card-icon">🎨</div>
+          <h4>Ontario Design System</h4>
+          <p>140+ accessible components for government and agency sites. Adopted by 340 organizations across the province.</p>
+          <div class="card-metric">v3.0</div>
+        </div>
+        <div class="standards-card">
+          <div class="card-icon">🔒</div>
+          <h4>Privacy Framework</h4>
+          <p>New data handling standards aligned with federal and provincial privacy legislation. Annual recertification required.</p>
+          <div class="card-metric">100%</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PARALLAX TEXT REVEAL -->
+<section class="parallax-text-section" id="parallaxSection">
+  <div class="parallax-sticky" id="parallaxSticky">
+    <div class="parallax-words" id="parallaxWords">
+      <span class="word">We</span>
+      <span class="word">believe</span>
+      <span class="word">the</span>
+      <span class="word">internet</span>
+      <span class="word">should</span>
+      <span class="word">work</span>
+      <span class="word">for</span>
+      <span class="word highlight">everyone,</span>
+      <span class="word">not</span>
+      <span class="word">just</span>
+      <span class="word">those</span>
+      <span class="word">who</span>
+      <span class="word">can</span>
+      <span class="word highlight">afford</span>
+      <span class="word">it.</span>
+    </div>
+  </div>
+</section>
+
+<!-- DATA VIZ -->
+<section class="dataviz-section">
+  <div class="dataviz-header">
+    <div>
+      <div class="eyebrow reveal">Accessibility Progress</div>
+      <h2 class="reveal" style="transition-delay:0.1s">WCAG Compliance<br>by Sector</h2>
+    </div>
+    <p class="reveal" style="transition-delay:0.2s">Year-over-year improvements across all sectors. Government sites lead the way, with private sector closing the gap rapidly.</p>
+  </div>
+  <div class="chart-grid">
+    <div class="chart-bars reveal" id="chartBars" style="transition-delay:0.2s">
+      <div class="bar-row">
+        <span class="bar-label">Government</span>
+        <div class="bar-track"><div class="bar-fill" data-width="97"><span>97%</span></div></div>
+      </div>
+      <div class="bar-row">
+        <span class="bar-label">Healthcare</span>
+        <div class="bar-track"><div class="bar-fill" data-width="94"><span>94%</span></div></div>
+      </div>
+      <div class="bar-row">
+        <span class="bar-label">Education</span>
+        <div class="bar-track"><div class="bar-fill" data-width="91"><span>91%</span></div></div>
+      </div>
+      <div class="bar-row">
+        <span class="bar-label">Retail</span>
+        <div class="bar-track"><div class="bar-fill" data-width="82"><span>82%</span></div></div>
+      </div>
+      <div class="bar-row">
+        <span class="bar-label">Small Biz</span>
+        <div class="bar-track"><div class="bar-fill" data-width="74"><span>74%</span></div></div>
+      </div>
+      <div class="bar-row">
+        <span class="bar-label">Hospitality</span>
+        <div class="bar-track"><div class="bar-fill" data-width="68"><span>68%</span></div></div>
+      </div>
+    </div>
+    <div class="chart-sidebar">
+      <div class="sidebar-card reveal" style="transition-delay:0.3s">
+        <div class="big-stat">+23%</div>
+        <div class="stat-label">Year-over-year improvement</div>
+      </div>
+      <div class="sidebar-card red reveal" style="transition-delay:0.4s">
+        <div class="big-stat">6%</div>
+        <div class="stat-label">Sites still non-compliant</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TIMELINE -->
+<section class="timeline-section">
+  <div class="section-header">
+    <div class="eyebrow reveal">Year in review</div>
+    <h2 class="reveal" style="transition-delay:0.1s">Milestones</h2>
+  </div>
+  <div class="timeline-horizontal">
+    <div class="tl-item reveal" style="transition-delay:0.1s">
+      <div class="tl-date">Jan 2025</div>
+      <h3>AODA Digital Framework 2.0</h3>
+      <p>Updated accessibility framework launched in partnership with the Ministry of Government Services.</p>
+    </div>
+    <div class="tl-item reveal" style="transition-delay:0.2s">
+      <div class="tl-date">Mar 2025</div>
+      <h3>Northern Connectivity</h3>
+      <p>High-speed access to 38 rural communities. 14,000 residents connected for the first time.</p>
+    </div>
+    <div class="tl-item reveal" style="transition-delay:0.3s">
+      <div class="tl-date">May 2025</div>
+      <h3>GWO Awards Gala</h3>
+      <p>120 outstanding websites celebrated at the AGO. First-ever Accessibility Excellence Award introduced.</p>
+    </div>
+    <div class="tl-item reveal" style="transition-delay:0.4s">
+      <div class="tl-date">Aug 2025</div>
+      <h3>Developer Summit</h3>
+      <p>2,200 developers in Ottawa. Keynotes on AI accessibility testing and sustainable web practices.</p>
+    </div>
+    <div class="tl-item reveal" style="transition-delay:0.5s">
+      <div class="tl-date">Nov 2025</div>
+      <h3>Pattern Library v3</h3>
+      <p>Third major release of our open-source component library. Adopted by 340+ organizations province-wide.</p>
+    </div>
+  </div>
+</section>
+
+<!-- BIG QUOTE -->
+<section class="big-quote-section">
+  <div class="big-quote-bg">GWO</div>
+  <div class="big-quote-inner reveal-scale">
+    <blockquote>The web is the most important public infrastructure of our generation. It's time we built it like one.</blockquote>
+    <cite>Director Sarah Chen / Good Websites Ontario</cite>
+  </div>
+</section>
+
+<!-- INITIATIVES MASONRY -->
+<section class="initiatives-section">
+  <div class="eyebrow reveal">Looking Ahead</div>
+  <h2 class="reveal" style="transition-delay:0.1s">2026 Initiatives</h2>
+  <div class="masonry-grid">
+    <div class="masonry-item featured reveal" style="transition-delay:0.1s">
+      <div class="tag">Policy</div>
+      <h3>Provincial Web Standards Act</h3>
+      <p>Working with the Ontario Legislature to introduce binding web quality standards for all publicly funded digital properties. Performance, accessibility, and privacy requirements backed by law.</p>
+      <div class="item-stat">
+        <div class="num">3</div>
+        <div class="lbl">Readings completed</div>
+      </div>
+    </div>
+    <div class="masonry-item reveal" style="transition-delay:0.15s">
+      <div class="tag">Community</div>
+      <h3>Small Business Digital Grant</h3>
+      <p>$4.2M fund providing Ontario small businesses with grants up to $15,000 each for professional website development.</p>
+    </div>
+    <div class="masonry-item reveal" style="transition-delay:0.2s">
+      <div class="tag">Technology</div>
+      <h3>AI Accessibility Auditing</h3>
+      <p>Machine-learning-powered automated accessibility testing with real-time monitoring and instant developer notifications across all certified sites.</p>
+      <div class="item-stat">
+        <div class="num">24/7</div>
+        <div class="lbl">Monitoring</div>
+      </div>
+    </div>
+    <div class="masonry-item reveal" style="transition-delay:0.25s">
+      <div class="tag">Education</div>
+      <h3>Youth Digital Builders</h3>
+      <p>Province-wide program introducing web development to Grade 9-12 students. Targeting 10,000 participants by end of 2026.</p>
+    </div>
+    <div class="masonry-item featured reveal" style="transition-delay:0.3s">
+      <div class="tag">Infrastructure</div>
+      <h3>Green Hosting Mandate</h3>
+      <p>All certified sites must be hosted on carbon-neutral infrastructure by 2027. Partnering with Canadian data centres committed to 100% renewable energy.</p>
+      <div class="item-stat">
+        <div class="num">2027</div>
+        <div class="lbl">Target year</div>
+      </div>
+    </div>
+    <div class="masonry-item reveal" style="transition-delay:0.35s">
+      <div class="tag">Research</div>
+      <h3>Digital Experience Lab</h3>
+      <p>Dedicated research facility in Waterloo Region. Emerging web tech, UX research for diverse populations, and next-gen accessibility tooling.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FULL-SCREEN COUNTER -->
+<section class="fullscreen-counter">
+  <div class="counter-grid">
+    <div class="counter-cell">
+      <div class="c-num" data-count="2847" data-suffix="">0</div>
+      <div class="c-label">Websites Audited This Year</div>
+    </div>
+    <div class="counter-cell">
+      <div class="c-num" data-count="14000" data-suffix="">0</div>
+      <div class="c-label">Residents Newly Connected</div>
+    </div>
+    <div class="counter-cell">
+      <div class="c-num" data-count="89" data-suffix="%">0</div>
+      <div class="c-label">of Grads Employed in 6 Months</div>
+    </div>
+    <div class="counter-cell">
+      <div class="c-num" data-count="140" data-suffix="+">0</div>
+      <div class="c-label">Components in Ontario Design System</div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="cta-ring"></div>
+  <div class="cta-ring"></div>
+  <h2 class="reveal-scale">Build<br><span class="serif-italic">better</span><br>with us</h2>
+  <p class="cta-desc reveal" style="transition-delay:0.2s">Whether you're a developer, agency, municipality, or small business, Good Websites Ontario is your partner in building a web that works for everyone.</p>
+  <a href="#" class="cta-btn reveal" style="transition-delay:0.3s">Get Involved</a>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-col">
+    <h4>Good Websites Ontario</h4>
+    <p>Established 2019. An independent governing body dedicated to improving the quality, accessibility, and performance of websites across the province.</p>
+  </div>
+  <div class="footer-col">
+    <h4>Contact</h4>
+    <p>250 University Avenue, Suite 800<br>Toronto, ON M5H 3E5<br><a href="mailto:hello@goodwebsites.ca">hello@goodwebsites.ca</a></p>
+  </div>
+  <div class="footer-col">
+    <h4>Connect</h4>
+    <p><a href="#">Twitter/X</a> / <a href="#">LinkedIn</a> / <a href="#">GitHub</a><br><br>Report designed and published by<br>Good Websites Ontario, 2025.</p>
+  </div>
+</footer>
+<div class="footer-bottom">
+  <span>&copy; 2025 Good Websites Ontario. All rights reserved.</span>
+  <span>goodwebsites.ca</span>
+</div>
+
+<script>
+// ===== LOADER =====
+let loaderProgress = 0;
+const loaderCounter = document.getElementById('loaderCounter');
+const loaderBarFill = document.getElementById('loaderBarFill');
+const loaderInterval = setInterval(() => {
+  loaderProgress += Math.random() * 8 + 2;
+  if (loaderProgress >= 100) {
+    loaderProgress = 100;
+    clearInterval(loaderInterval);
+    setTimeout(() => {
+      document.getElementById('loader').classList.add('done');
+      // Init GSAP after loader
+      setTimeout(initGSAP, 400);
+    }, 300);
+  }
+  loaderCounter.textContent = Math.floor(loaderProgress);
+  loaderBarFill.style.width = loaderProgress + '%';
+}, 60);
+
+// ===== CUSTOM CURSOR =====
+const cursorDot = document.getElementById('cursorDot');
+const cursorRing = document.getElementById('cursorRing');
+let mouseX = 0, mouseY = 0, ringX = 0, ringY = 0;
+document.addEventListener('mousemove', e => {
+  mouseX = e.clientX;
+  mouseY = e.clientY;
+  cursorDot.style.left = mouseX - 4 + 'px';
+  cursorDot.style.top = mouseY - 4 + 'px';
+});
+function animateRing() {
+  ringX += (mouseX - ringX) * 0.12;
+  ringY += (mouseY - ringY) * 0.12;
+  cursorRing.style.left = ringX - 20 + 'px';
+  cursorRing.style.top = ringY - 20 + 'px';
+  requestAnimationFrame(animateRing);
+}
+animateRing();
+
+// ===== HERO BG LINES =====
+const heroLines = document.getElementById('heroLines');
+for (let i = 0; i < 20; i++) {
+  const line = document.createElement('span');
+  line.style.left = (i * 5.26) + '%';
+  heroLines.appendChild(line);
+}
+
+// ===== PROGRESS BAR =====
+window.addEventListener('scroll', () => {
+  const p = (document.documentElement.scrollTop / (document.documentElement.scrollHeight - window.innerHeight)) * 100;
+  document.getElementById('progressBar').style.width = p + '%';
+});
+
+// ===== SCROLL REVEALS (IntersectionObserver for non-GSAP elements) =====
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
+document.querySelectorAll('.reveal, .reveal-left, .reveal-scale').forEach(el => revealObserver.observe(el));
+
+// ===== GSAP INIT =====
+function initGSAP() {
+  gsap.registerPlugin(ScrollTrigger);
+
+  // -- HORIZONTAL SCROLL (pinned with ScrollTrigger) --
+  const hSection = document.getElementById('hSection');
+  const hPin = document.getElementById('hPin');
+  const slides = hPin.querySelectorAll('.h-slide');
+  const totalWidth = slides.length * window.innerWidth;
+
+  gsap.to(hPin, {
+    x: () => -(totalWidth - window.innerWidth),
+    ease: 'none',
+    scrollTrigger: {
+      trigger: hSection,
+      pin: true,
+      scrub: 1,
+      end: () => '+=' + (totalWidth - window.innerWidth),
+      invalidateOnRefresh: true,
+    }
+  });
+
+  // -- PARALLAX TEXT REVEAL (pinned with ScrollTrigger) --
+  const parallaxSection = document.getElementById('parallaxSection');
+  const words = document.querySelectorAll('#parallaxWords .word');
+  const totalWords = words.length;
+
+  ScrollTrigger.create({
+    trigger: parallaxSection,
+    pin: '#parallaxSticky',
+    start: 'top top',
+    end: '+=200%',
+    scrub: true,
+    onUpdate: (self) => {
+      const wordsToReveal = Math.ceil(self.progress * totalWords);
+      words.forEach((word, i) => {
+        word.classList.toggle('active', i < wordsToReveal);
+      });
+    }
+  });
+
+  // -- BAR CHART ANIMATION --
+  ScrollTrigger.create({
+    trigger: '#chartBars',
+    start: 'top 75%',
+    once: true,
+    onEnter: () => {
+      document.querySelectorAll('.bar-fill').forEach((bar, i) => {
+        setTimeout(() => {
+          bar.style.width = bar.getAttribute('data-width') + '%';
+        }, i * 150);
+      });
+    }
+  });
+
+  // -- COUNTERS (start near final value, quick roll-up of last ~15 numbers) --
+  document.querySelectorAll('[data-count]').forEach(el => {
+    ScrollTrigger.create({
+      trigger: el,
+      start: 'top 80%',
+      once: true,
+      onEnter: () => {
+        const target = parseInt(el.getAttribute('data-count'));
+        const suffix = el.getAttribute('data-suffix') || '';
+        // Start from ~85-95% of the target so we only roll through the last chunk
+        const startFrom = Math.max(0, target - Math.max(15, Math.floor(target * 0.08)));
+        let current = startFrom;
+        el.textContent = current.toLocaleString() + suffix;
+        const duration = 800; // ms, quick
+        const steps = 20;
+        const increment = (target - startFrom) / steps;
+        const interval = duration / steps;
+        const counter = setInterval(() => {
+          current += increment;
+          if (current >= target) {
+            current = target;
+            clearInterval(counter);
+          }
+          el.textContent = Math.floor(current).toLocaleString() + suffix;
+        }, interval);
+      }
+    });
+  });
+
+  // Refresh on load to recalculate positions
+  ScrollTrigger.refresh();
+}
+
+// ===== CARD MOUSE FOLLOW GLOW =====
+document.querySelectorAll('.standards-card').forEach(card => {
+  card.addEventListener('mousemove', e => {
+    const rect = card.getBoundingClientRect();
+    const x = ((e.clientX - rect.left) / rect.width) * 100;
+    const y = ((e.clientY - rect.top) / rect.height) * 100;
+    card.style.setProperty('--mouse-x', x + '%');
+    card.style.setProperty('--mouse-y', y + '%');
+  });
+});
+</script>
+
+</body>
+</html>
